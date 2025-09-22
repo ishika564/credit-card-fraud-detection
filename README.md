@@ -2,9 +2,9 @@
 
 ## 📌 Project Overview
 Credit card fraud is a major financial challenge, with billions lost every year.  
-This project applies **Machine Learning (ML)** and **Deep Learning (DL)** models to detect fraudulent transactions using the **Kaggle dataset (284K+ records)**.
+This project applies **Machine Learning (ML)** models to detect fraudulent transactions using the **Kaggle dataset (284K+ records)**.
 
-We compare multiple models — from traditional ML algorithms to advanced **LSTMs** and **Autoencoders** — to build a **robust fraud detection system**.
+We compare multiple models — ML algorithms — to build a **robust fraud detection system**.
 
 ---
 
@@ -18,7 +18,7 @@ We compare multiple models — from traditional ML algorithms to advanced **LSTM
 
 ## ⚙️ Tech Stack
 - **Languages**: Python
-- **Libraries**: scikit-learn, XGBoost, TensorFlow/Keras, Pandas, NumPy, Matplotlib, Seaborn
+- **Libraries**: scikit-learn, Decision Tree, Random Forest, XGBoost, Pandas, NumPy, Matplotlib, Seaborn
 - **Tools**: Jupyter Notebook, Git, Streamlit/Flask (for deployment)
 
 ---
