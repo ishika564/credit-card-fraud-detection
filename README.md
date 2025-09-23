@@ -1,91 +1,43 @@
-# 💳 Credit Card Fraud Detection
+# Credit Card Fraud Detection 
 
-## 📌 Project Overview
-Credit card fraud is a major financial challenge, with billions lost every year.  
-This project applies **Machine Learning (ML)** models to detect fraudulent transactions using the **Kaggle dataset (284K+ records)**.
+## Problem statement 
 
-We compare multiple models — ML algorithms — to build a **robust fraud detection system**.
+The problem statement chosen for this project is to predict fraudulent credit card transactions with the help of machine learning models.
 
----
+In this project, we will analyse customer-level data which has been collected and analysed during a research collaboration of Worldline and the Machine Learning Group. 
 
-## 📂 Dataset
-- Source: [Kaggle - Credit Card Fraud Detection](https://www.kaggle.com/mlg-ulb/creditcardfraud)
-- Transactions: **284,807**
-- Features: **30 (V1–V28 PCA features, Time, Amount, Class)**
-- Fraud Cases: **492 (0.17%) → Highly imbalanced**
+The dataset is taken from the [Kaggle Website](https://www.kaggle.com/mlg-ulb/creditcardfraud) website and it has a total of 2,84,807 transactions, out of which 492 are fraudulent. Since the dataset is highly imbalanced, so it needs to be handled before model building.
 
----
+## Business Problem Overview
 
-## ⚙️ Tech Stack
-- **Languages**: Python
-- **Libraries**: scikit-learn, Decision Tree, Random Forest, XGBoost, Pandas, NumPy, Matplotlib, Seaborn
-- **Tools**: Jupyter Notebook, Git, Streamlit/Flask (for deployment)
+For many banks, retaining high profitable customers is the number one business goal. Banking fraud, however, poses a significant threat to this goal for different banks. In terms of substantial financial losses, trust and credibility, this is a concerning issue to both banks and customers alike.
 
----
+It has been estimated by [Nilson report](https://nilsonreport.com/upload/content_promo/The_Nilson_Report_Issue_1164.pdf) that by 2020 the banking frauds would account to $30 billion worldwide. With the rise in digital payment channels, the number of fraudulent transactions is also increasing with new and different ways. 
 
-## 🧹 Data Preprocessing
-- Standardized `Amount` & `Time` features  
-- Applied **PCA features (V1–V28)** as provided  
-- Train-test split with stratification
+In the banking industry, credit card fraud detection using machine learning is not just a trend but a necessity for them to put proactive monitoring and fraud prevention mechanisms in place. Machine learning is helping these institutions to reduce time-consuming manual reviews, costly chargebacks and fees, and denials of legitimate transactions.
 
----
+## Understanding and Defining Fraud
 
-## 🤖 Models Implemented
+Credit card fraud is any dishonest act and behaviour to obtain information without the proper authorization from the account holder for financial gain. Among different ways of frauds, Skimming is the most common one, which is the way of duplicating of information located on the magnetic strip of the card.  Apart from this, the other ways are:
 
-### 🔹 Machine Learning Models
-- Logistic Regression  
-- Decision Tree  
-- Random Forest  
-- XGBoost  
-- Support Vector Machine (SVM)  
-- K-Nearest Neighbors (KNN)  
+- Manipulation/alteration of genuine cards
+- Creation of counterfeit cards
+- Stolen/lost credit cards
+- Fraudulent telemarketing 
 
-**Best Results (ML):**
-- Random Forest & Decision Tree achieved **~99.99% accuracy**  
-- High **precision & recall**, minimizing false negatives  
+## Data Dictionary
 
----
+The dataset can be download using this [link](https://www.kaggle.com/mlg-ulb/creditcardfraud)
 
-## 📊 Model Evaluation
-
-Metrics used: **Accuracy, Precision, Recall, F1-score, AUC-ROC**
-
-| Model            | Accuracy | Precision | Recall | F1-score | AUC   |
-|------------------|----------|-----------|--------|----------|-------|
-| Logistic Reg.    | 98.7%    | 0.83      | 0.65   | 0.73     | 0.89  |
-| Decision Tree    | 99.9%    | 0.94      | 0.91   | 0.92     | 0.98  |
-| Random Forest    | 99.99%   | 0.95      | 0.92   | 0.93     | 0.99  |
+The data set includes credit card transactions made by European cardholders over a period of two days in September 2013. Out of a total of 2,84,807 transactions, 492 were fraudulent. This data set is highly unbalanced, with the positive class (frauds) accounting for 0.172% of the total transactions. The data set has also been modified with Principal Component Analysis (PCA) to maintain confidentiality. Apart from ‘time’ and ‘amount’, all the other features (V1, V2, V3, up to V28) are the principal components obtained using PCA. The feature 'time' contains the seconds elapsed between the first transaction in the data set and the subsequent transactions. The feature 'amount' is the transaction amount. The feature 'class' represents class labelling, and it takes the value 1 in cases of fraud and 0 in others.
 
 
-📌 **Key Insight**:  
-- Random Forest gives **highest accuracy**, but  
-- Autoencoder & LSTM improve **recall**, which is critical (catching more fraud cases).  
+## Project Pipeline
 
----
+The project pipeline can be briefly summarized in the following four steps:
 
-## 📈 Visualizations
-- Confusion Matrices for each model  
-- Feature importance (Random Forest, XGBoost)  
-
----
-
-# Future Improvements
-### 🔹 Deep Learning Models
-
-#### 1️⃣ LSTM (Long Short-Term Memory)
-- Designed to capture **sequential transaction patterns**  
-- Input reshaped as sequences of 10 transactions  
-- Architecture: `LSTM(64) → Dropout → LSTM(32) → Dense(sigmoid)`  
-- Optimizer: Adam | Loss: Binary Crossentropy  
-
-#### 2️⃣ Autoencoder (Unsupervised Anomaly Detection)
-- Trained **only on non-fraud transactions**  
-- Learns to reconstruct "normal" behavior  
-- High reconstruction error → Fraudulent transaction  
-
-**Steps:**
-1. Train Autoencoder on class `0` (non-fraud)  
-2. Compute reconstruction error for all transactions  
-3. Threshold (95th percentile) → classify anomalies  
-
----
+- **Data Understanding:** Here, we need to load the data and understand the features present in it. This would help us choose the features that we will need for your final model.
+- **Exploratory data analytics (EDA):** Normally, in this step, we need to perform univariate and bivariate analyses of the data, followed by feature transformations, if necessary. For the current data set, because Gaussian variables are used, we do not need to perform Z-scaling. However, you can check if there is any skewness in the data and try to mitigate it, as it might cause problems during the model-building phase.
+- **Train/Test Split:** Now we are familiar with the train/test split, which we can perform in order to check the performance of our models with unseen data. Here, for validation, we can use the k-fold cross-validation method. We need to choose an appropriate k value so that the minority class is correctly represented in the test folds.
+- **Model-Building/Hyperparameter Tuning:** This is the final step at which we can try different models and fine-tune their hyperparameters until we get the desired level of performance on the given dataset. We should try and see if we get a better model by the various sampling techniques.
+- **Model Evaluation:** We need to evaluate the models using appropriate evaluation metrics. Note that since the data is imbalanced it is is more important to identify which are fraudulent transactions accurately than the non-fraudulent. We need to choose an appropriate evaluation metric which reflects this business goal.
